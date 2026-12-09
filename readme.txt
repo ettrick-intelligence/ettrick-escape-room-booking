@@ -1,10 +1,10 @@
 === Ettrick Escape Room Booking ===
 Contributors: john_m_craig, cbsa
 Tags: escape room, booking, stripe, calendar, payments
-Requires at least: 6.0
-Tested up to: 7.1
+Requires at least: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,10 @@ The free version contains links to https://escaperoombookingpro.com for upgrade 
 7. Admin games setup screen
 
 == Changelog ==
+
+= 1.4.1 =
+* Tested up to WordPress 7.2
+* Corrects the plugin files published to WordPress.org; this release is the free plugin's own code, replacing the 1.4.0 package
 
 = 1.3.3 =
 * Synced booking flow improvements from Pro — player count buttons and pricing modal now respect each game's configured min/max players
