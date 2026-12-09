@@ -18,8 +18,12 @@ not a Bash/SSH person) must not copy or edit code by hand, on his PC or on a ser
    top-level file or folder becomes part of the plugin, add it to the copy line in tools/build.sh.
 5. The three version numbers (plugin header, EERB_VERSION, readme.txt "Stable tag") must match; the build fails if
    not. Bump them on every release.
-6. Publishing to WordPress.org is done by John with SVN from his laptop (svn-ettrick/ is ignored by git). Do not
-   change that process without agreeing it with him first; a pull request never publishes anything.
+6. Publishing to WordPress.org is done by the "Publish to WordPress.org" GitHub workflow (tools/publish-wporg.sh),
+   which John starts by hand from the Actions tab, only after he has tested the zip and merged the pull request.
+   Always run it first as a dry run (the default), read what it would change, then run it again with Dry run
+   unticked. It needs the repository secrets WPORG_SVN_USERNAME and WPORG_SVN_PASSWORD, which John adds in the
+   repo settings; never type them into a file or into chat. John must never copy files into, or edit, an SVN
+   folder by hand (that is how Pro files once reached the Lite listing). A pull request never publishes anything.
 7. How John tests: he downloads the zip from the Actions run (GitHub wraps it in an outer zip, so he unzips once to
    get the plugin zip), installs it on a TEST site with Plugins > Add New > Upload Plugin > "Replace current with
    uploaded", checks it, then merges the pull request.

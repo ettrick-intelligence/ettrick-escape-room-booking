@@ -1,8 +1,8 @@
 name: Check and build
 
 # Runs on every push and proposed change. It checks the code and builds a zip for
-# installing on a TEST site. It does NOT publish to WordPress.org (that is still done
-# with SVN) and does NOT touch any live site. This repository is PUBLIC: no secrets.
+# installing on a TEST site. It does NOT publish to WordPress.org (the separate manual
+# "Publish to WordPress.org" workflow does that) and does NOT touch any live site. This repository is PUBLIC: no secrets.
 on:
   push:
   pull_request:
