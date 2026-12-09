@@ -2,7 +2,7 @@
 Contributors: john_m_craig, cbsa
 Tags: escape room, booking, stripe, calendar, payments
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.3.3
 License: GPLv2 or later
