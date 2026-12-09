@@ -1,0 +1,44 @@
+name: Publish to WordPress.org
+
+# MANUAL ONLY: nothing here runs unless John presses "Run workflow" on the Actions tab. It can only run on the
+# main branch. It builds the plugin with tools/build.sh, makes SVN trunk match it exactly, and creates
+# tags/<version>. "Dry run" (ticked by default) shows what would change and commits nothing.
+# It needs two repository secrets, added by John in Settings > Secrets and variables > Actions:
+#   WPORG_SVN_USERNAME and WPORG_SVN_PASSWORD (his WordPress.org login). Never put them in a file.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish. Type it exactly as in readme.txt Stable tag, e.g. 1.4.2"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: show what would change but do NOT commit to WordPress.org"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make sure Subversion and rsync are installed
+        run: |
+          command -v svn >/dev/null && command -v rsync >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq subversion rsync; }
+
+      - name: Check every PHP file
+        run: sh tools/lint.sh admin includes public escape-room-booking.php uninstall.php
+
+      - name: Publish (or dry run)
+        env:
+          VERSION: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
+        run: tools/publish-wporg.sh

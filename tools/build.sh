@@ -5,8 +5,8 @@
 #
 # Produces dist/ettrick-escape-room-booking-<version>.zip containing ONLY the files that make up the plugin
 # (including readme.txt), under a top folder called ettrick-escape-room-booking/. This plugin is public and
-# holds no secrets, so nothing is injected. Publishing to WordPress.org is NOT done here (it is still done
-# with SVN); this zip is for installing on a test site.
+# holds no secrets, so nothing is injected. Publishing to WordPress.org is NOT done here (tools/publish-wporg.sh
+# does that, from the manual GitHub workflow); this zip is for installing on a test site.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
